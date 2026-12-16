@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+from base64 import urlsafe_b64encode
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote, urlparse
 
@@ -133,8 +134,14 @@ class Microsoft365DefenderClient:
         )
 
     def _certificate_client(self) -> CertificateOAuthClient:
+        thumbprint = self._thumbprint
+        if thumbprint and re.fullmatch(r"[0-9a-fA-F]{40}", thumbprint):
+            # The SDK expects x5t to contain the base64url-encoded SHA-1 digest bytes.
+            thumbprint = (
+                urlsafe_b64encode(bytes.fromhex(thumbprint)).decode("ascii").rstrip("=")
+            )
         certificate = CertificateCredentials(
-            certificate_thumbprint=self._thumbprint,
+            certificate_thumbprint=thumbprint,
             private_key=self._get_private_key(),
             tenant_id=self._tenant,
         )

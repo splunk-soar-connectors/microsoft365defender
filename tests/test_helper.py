@@ -11,13 +11,68 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import pytest
+from urllib.parse import parse_qs
 
+import httpx
+import jwt
+import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+from src.app import Asset
 from src.helper import (
     Microsoft365DefenderClient,
     encode_graph_path_segment,
     validate_graph_pagination_url,
 )
+
+
+THUMBPRINT_BYTES = bytes((0xFB, 0xFF)) + bytes(range(18))
+THUMBPRINT_BASE64URL = "-_8AAQIDBAUGBwgJCgsMDQ4PEBE"
+
+
+@pytest.fixture(scope="module")
+def certificate_private_key():
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    return pem.decode().replace("\n", " ").strip()
+
+
+@pytest.mark.parametrize(
+    "thumbprint",
+    [
+        THUMBPRINT_BYTES.hex().upper(),
+        THUMBPRINT_BYTES.hex(),
+        THUMBPRINT_BASE64URL,
+    ],
+)
+def test_certificate_thumbprint_in_signed_assertion(
+    thumbprint, certificate_private_key, monkeypatch, mocker
+):
+    asset = Asset(
+        tenant_id="test-tenant",
+        client_id="test-client",
+        non_interactive=True,
+        certificate_thumbprint=thumbprint,
+        certificate_private_key=certificate_private_key,
+    )
+    asset._auth_state = mocker.Mock()
+    asset._auth_state.get_all.return_value = {}
+    headers = []
+
+    def send(_client, request, **_kwargs):
+        form = parse_qs(request.content.decode())
+        headers.append(jwt.get_unverified_header(form["client_assertion"][0]))
+        return httpx.Response(200, json={"access_token": "test-token"}, request=request)
+
+    monkeypatch.setattr(httpx.Client, "send", send)
+    Microsoft365DefenderClient(asset).fetch_token()
+
+    assert headers == [{"alg": "RS256", "typ": "JWT", "x5t": THUMBPRINT_BASE64URL}]
 
 
 @pytest.mark.parametrize(
