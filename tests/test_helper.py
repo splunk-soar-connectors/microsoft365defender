@@ -27,6 +27,10 @@ from src.helper import (
 )
 
 
+THUMBPRINT_BYTES = bytes((0xFB, 0xFF)) + bytes(range(18))
+THUMBPRINT_BASE64URL = "-_8AAQIDBAUGBwgJCgsMDQ4PEBE"
+
+
 @pytest.fixture(scope="module")
 def certificate_private_key():
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -41,9 +45,9 @@ def certificate_private_key():
 @pytest.mark.parametrize(
     "thumbprint",
     [
-        "FBFF0123456789ABCDEF0123456789ABCDEF1234",
-        "fbff0123456789abcdef0123456789abcdef1234",
-        "-_8BI0VniavN7wEjRWeJq83vEjQ",
+        THUMBPRINT_BYTES.hex().upper(),
+        THUMBPRINT_BYTES.hex(),
+        THUMBPRINT_BASE64URL,
     ],
 )
 def test_certificate_thumbprint_in_signed_assertion(
@@ -68,9 +72,7 @@ def test_certificate_thumbprint_in_signed_assertion(
     monkeypatch.setattr(httpx.Client, "send", send)
     Microsoft365DefenderClient(asset).fetch_token()
 
-    assert headers == [
-        {"alg": "RS256", "typ": "JWT", "x5t": "-_8BI0VniavN7wEjRWeJq83vEjQ"}
-    ]
+    assert headers == [{"alg": "RS256", "typ": "JWT", "x5t": THUMBPRINT_BASE64URL}]
 
 
 @pytest.mark.parametrize(
