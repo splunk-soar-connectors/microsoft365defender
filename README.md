@@ -140,7 +140,8 @@ You can choose one of the following authentication methods:
 
    - **For Certificate-Based Authentication**:
 
-     - Enter the **Certificate Thumbprint** you copied.
+     - Paste the 40-character SHA-1 **Certificate Thumbprint** you copied from Microsoft Entra. You can also use the
+       unpadded base64url encoding of the SHA-1 digest bytes.
      - Paste the contents of your certificate's private key (`.pem` file) into the **Certificate Private Key** field.
      - Ensure the **Non-Interactive Auth** checkbox is checked.
 
@@ -270,7 +271,7 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 **tenant_id** | required | string | Tenant ID |
 **client_id** | required | string | Client ID |
 **client_secret** | optional | password | Client Secret |
-**certificate_thumbprint** | optional | password | Certificate Thumbprint (required for CBA) |
+**certificate_thumbprint** | optional | password | Certificate Thumbprint (SHA-1 hex from Microsoft Entra or unpadded base64url, required for CBA) |
 **certificate_private_key** | optional | password | Certificate Private Key (.PEM) |
 **timeout** | optional | numeric | HTTP API timeout in seconds |
 **non_interactive** | optional | boolean | Non-Interactive Auth |

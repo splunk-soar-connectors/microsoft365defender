@@ -130,7 +130,8 @@ You can choose one of the following authentication methods:
 
    - **For Certificate-Based Authentication**:
 
-     - Enter the **Certificate Thumbprint** you copied.
+     - Paste the 40-character SHA-1 **Certificate Thumbprint** you copied from Microsoft Entra. You can also use the
+       unpadded base64url encoding of the SHA-1 digest bytes.
      - Paste the contents of your certificate's private key (`.pem` file) into the **Certificate Private Key** field.
      - Ensure the **Non-Interactive Auth** checkbox is checked.
 

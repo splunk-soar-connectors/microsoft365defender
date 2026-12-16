@@ -67,7 +67,7 @@ class Asset(BaseAsset):
         description="Client Secret", sensitive=True, category=FieldCategory.CONNECTIVITY
     )
     certificate_thumbprint: str | None = AssetField(
-        description="Certificate Thumbprint (required for CBA)",
+        description="Certificate Thumbprint (SHA-1 hex from Microsoft Entra or unpadded base64url, required for CBA)",
         sensitive=True,
         category=FieldCategory.CONNECTIVITY,
     )
