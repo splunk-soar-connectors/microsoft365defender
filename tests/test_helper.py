@@ -13,7 +13,7 @@
 # limitations under the License.
 from urllib.parse import parse_qs
 
-import httpx
+import httpx2
 import jwt
 import pytest
 from cryptography.hazmat.primitives import serialization
@@ -67,9 +67,9 @@ def test_certificate_thumbprint_in_signed_assertion(
     def send(_client, request, **_kwargs):
         form = parse_qs(request.content.decode())
         headers.append(jwt.get_unverified_header(form["client_assertion"][0]))
-        return httpx.Response(200, json={"access_token": "test-token"}, request=request)
+        return httpx2.Response(200, json={"access_token": "test-token"}, request=request)
 
-    monkeypatch.setattr(httpx.Client, "send", send)
+    monkeypatch.setattr(httpx2.Client, "send", send)
     Microsoft365DefenderClient(asset).fetch_token()
 
     assert headers == [{"alg": "RS256", "typ": "JWT", "x5t": THUMBPRINT_BASE64URL}]
