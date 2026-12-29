@@ -26,7 +26,6 @@ from src.helper import (
     validate_graph_pagination_url,
 )
 
-
 THUMBPRINT_BYTES = bytes((0xFB, 0xFF)) + bytes(range(18))
 THUMBPRINT_BASE64URL = "-_8AAQIDBAUGBwgJCgsMDQ4PEBE"
 

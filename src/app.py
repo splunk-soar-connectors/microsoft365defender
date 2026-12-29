@@ -14,7 +14,7 @@
 import hmac
 from collections.abc import Iterator
 from copy import deepcopy
-from datetime import datetime, timedelta, UTC
+from datetime import UTC, datetime, timedelta
 
 from soar_sdk.abstract import SOARClient
 from soar_sdk.app import App
