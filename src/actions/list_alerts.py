@@ -75,9 +75,7 @@ class ListAlertsSummary(ActionOutput):
 @app.view_handler(template="microsoft365defender_list_alerts.html")
 def render_display_alerts(outputs: list[ListAlertsOutput]) -> dict:
     data = [o.model_dump() for o in outputs]
-    return {
-        "results": [{"data": data, "param": {}, "summary": {"total_alerts": len(data)}}]
-    }
+    return {"results": [{"data": data, "param": {}, "summary": {"total_alerts": len(data)}}]}
 
 
 @app.action(
@@ -87,9 +85,7 @@ def render_display_alerts(outputs: list[ListAlertsOutput]) -> dict:
     view_handler=render_display_alerts,
     summary_type=ListAlertsSummary,
 )
-def list_alerts(
-    params: ListAlertsParams, soar: SOARClient, asset: Asset
-) -> list[ListAlertsOutput]:
+def list_alerts(params: ListAlertsParams, soar: SOARClient, asset: Asset) -> list[ListAlertsOutput]:
     client = get_client(asset)
 
     limit = validate_integer(params.limit, DEFENDER_LIMIT_KEY, allow_zero=False)

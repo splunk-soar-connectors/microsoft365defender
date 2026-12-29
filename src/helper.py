@@ -114,7 +114,9 @@ class Microsoft365DefenderClient:
 
     @property
     def token_endpoint(self) -> str:
-        return f"{DEFENDER_LOGIN_BASE_URL}{DEFENDER_SERVER_TOKEN_URL.format(tenant_id=self._tenant)}"
+        return (
+            f"{DEFENDER_LOGIN_BASE_URL}{DEFENDER_SERVER_TOKEN_URL.format(tenant_id=self._tenant)}"
+        )
 
     def _oauth_config(self, grant_type: OAuthGrantType) -> OAuthConfig:
         return OAuthConfig(
@@ -137,9 +139,7 @@ class Microsoft365DefenderClient:
         thumbprint = self._thumbprint
         if thumbprint and re.fullmatch(r"[0-9a-fA-F]{40}", thumbprint):
             # The SDK expects x5t to contain the base64url-encoded SHA-1 digest bytes.
-            thumbprint = (
-                urlsafe_b64encode(bytes.fromhex(thumbprint)).decode("ascii").rstrip("=")
-            )
+            thumbprint = urlsafe_b64encode(bytes.fromhex(thumbprint)).decode("ascii").rstrip("=")
         certificate = CertificateCredentials(
             certificate_thumbprint=thumbprint,
             private_key=self._get_private_key(),
@@ -293,9 +293,7 @@ class Microsoft365DefenderClient:
                 response.status_code, error.get("code"), error.get("message")
             )
         if not isinstance(error, dict) and resp_json.get("error_description"):
-            err = "Error:{}, Error Description:{}".format(
-                error, resp_json.get("error_description")
-            )
+            err = "Error:{}, Error Description:{}".format(error, resp_json.get("error_description"))
             return f"Error from server. Status Code: {response.status_code} Data from server: {err}"
         text = response.text.replace("{", "{{").replace("}", "}}")
         return f"Error from server. Status Code: {response.status_code} Data from server: {text}"
@@ -332,9 +330,7 @@ class Microsoft365DefenderClient:
                 validate_graph_pagination_url(next_page_token)
                 endpoint = next_page_token
 
-            response = self.make_rest_call(
-                endpoint, params=params, append=not next_page_token
-            )
+            response = self.make_rest_call(endpoint, params=params, append=not next_page_token)
 
             if not response:
                 raise ValueError(DEFENDER_UNEXPECTED_RESPONSE_ERROR)
@@ -404,10 +400,7 @@ def fix_up_odata_fields(response: dict) -> dict:
                 evidence_item["odata_type"] = evidence_item["@odata.type"]
 
     additional_data = response.get("additionalData", {})
-    if (
-        isinstance(additional_data, dict)
-        and additional_data.get("Intent@odata.type") is not None
-    ):
+    if isinstance(additional_data, dict) and additional_data.get("Intent@odata.type") is not None:
         response["Intent_odata_type"] = additional_data.get("Intent@odata.type")
 
     return response

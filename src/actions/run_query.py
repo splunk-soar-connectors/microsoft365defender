@@ -37,13 +37,9 @@ class RunQueryAdditionalDataOutput(ActionOutput):
 
 
 class RunQueryOutput(PermissiveActionOutput):
-    DeviceId: str | None = OutputField(
-        example_values=["xxxxx9d48ec4859bd94a25039dcba09f4fd9ac78"]
-    )
+    DeviceId: str | None = OutputField(example_values=["xxxxx9d48ec4859bd94a25039dcba09f4fd9ac78"])
     FileName: str | None = OutputField(example_values=["test.exe"])
-    InitiatingProcessFileName: str | None = OutputField(
-        example_values=["powershell.exe"]
-    )
+    InitiatingProcessFileName: str | None = OutputField(example_values=["powershell.exe"])
     Timestamp: str | None = OutputField(example_values=["2022-06-12T04:24:25.0406516Z"])
     odata_context: str | None = OutputField(
         example_values=["https://test.com/v1.0/$metadata/incidents/$entity"]
@@ -64,9 +60,7 @@ class RunQuerySummary(ActionOutput):
     render_as="json",
     summary_type=RunQuerySummary,
 )
-def run_query(
-    params: RunQueryParams, soar: SOARClient, asset: Asset
-) -> list[RunQueryOutput]:
+def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> list[RunQueryOutput]:
     client = get_client(asset)
 
     response = client.make_rest_call(

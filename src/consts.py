@@ -43,26 +43,20 @@ DEFENDER_FIELD_CONFLICT_ERROR = (
 DEFENDER_CBA_INTERACTIVE_ERROR = (
     "Certificate Based Authorization requires Non-Interactive Auth to be checked"
 )
-DEFENDER_CBA_KEY_ERROR = (
-    "Error occurred while parsing the private key, is it in .PEM format?"
-)
+DEFENDER_CBA_KEY_ERROR = "Error occurred while parsing the private key, is it in .PEM format?"
 
 DEFENDER_TEST_CONNECTIVITY_PASSED_MSG = "Test connectivity passed"
 DEFENDER_AUTHORIZE_USER_MSG = "Please authorize user in a separate tab using URL"
 DEFENDER_GENERATING_ACCESS_TOKEN_MSG = "Generating access token"  # noqa: S105
 DEFENDER_MAKING_CONNECTION_MSG = "Making Connection..."
-DEFENDER_TOKEN_NOT_AVAILABLE_MSG = (
-    "Token not available. Please run test connectivity first"  # noqa: S105
-)
+DEFENDER_TOKEN_NOT_AVAILABLE_MSG = "Token not available. Please run test connectivity first"  # noqa: S105
 DEFENDER_UNEXPECTED_RESPONSE_ERROR = "Unexpected response retrieved"
 
 DEFENDER_VALID_INTEGER_MSG = "Please provide a valid integer value in the {} parameter"
 DEFENDER_NON_NEG_NON_ZERO_INT_MSG = (
     "Please provide a valid non-zero positive integer value in the {} parameter"
 )
-DEFENDER_NON_NEG_INT_MSG = (
-    "Please provide a valid non-negative integer value in the {} parameter"
-)
+DEFENDER_NON_NEG_INT_MSG = "Please provide a valid non-negative integer value in the {} parameter"
 
 DEFENDER_LIMIT_KEY = "'limit' action parameter"
 DEFENDER_OFFSET_KEY = "'offset' action parameter"
@@ -81,12 +75,8 @@ DEFENDER_RESPONSE_ASSIGNED_TO = "assignedTo"
 DEFENDER_JSON_CLASSIFICATION = "classification"
 DEFENDER_JSON_DETERMINATION = "determination"
 
-DEFENDER_INVALID_CLASSIFICATION = (
-    "Please provide a valid value in the 'classification' parameter"
-)
-DEFENDER_INVALID_DETERMINATION = (
-    "Please provide a valid value in the 'determination' parameter"
-)
+DEFENDER_INVALID_CLASSIFICATION = "Please provide a valid value in the 'classification' parameter"
+DEFENDER_INVALID_DETERMINATION = "Please provide a valid value in the 'determination' parameter"
 DEFENDER_INVALID_STATUS = "Please provide a valid value in the 'status' parameter"
 DEFENDER_SUCCESSFULLY_RETRIEVED_INCIDENT = "Successfully retrieved the incident"
 DEFENDER_SUCCESSFULLY_RETRIEVED_ALERT = "Successfully retrieved the alert"
@@ -96,9 +86,7 @@ DEFENDER_INCIDENT_UPDATED_SUCCESSFULLY = "Successfully updated the incident"
 DEFENDER_INCIDENT_NO_PARAMETER_PROVIDED = (
     "Please provide at least one of the properties to update the incident"
 )
-DEFENDER_NO_PARAMETER_PROVIDED = (
-    "Please provide at least one of the properties to update the alert"
-)
+DEFENDER_NO_PARAMETER_PROVIDED = "Please provide at least one of the properties to update the alert"
 
 DEFENDER_UPDATE_ALERT_USER_PARAM_LIST = [
     DEFENDER_JSON_STATUS,
@@ -187,7 +175,5 @@ DEFENDER_MISSING_LAST_MODIFIED_ERROR = (
 LOG_UTC_SINCE_TIME_ERROR = (
     "Please provide time in the span of UTC time since Unix epoch 1970-01-01T00:00:00Z."
 )
-LOG_GREATER_EQUAL_TIME_ERROR = (
-    "Invalid {0}, can not be greater than or equal to current UTC time"
-)
+LOG_GREATER_EQUAL_TIME_ERROR = "Invalid {0}, can not be greater than or equal to current UTC time"
 LOG_CONFIG_TIME_POLL_NOW = "'Time range for POLL NOW' or 'Start Time for Schedule/Manual POLL' asset configuration parameter"

@@ -125,9 +125,7 @@ def update_incident(
     endpoint = DEFENDER_INCIDENT_ID_ENDPOINT.format(
         input=encode_graph_path_segment(params.incident_id)
     )
-    response = client.make_rest_call(
-        endpoint, data=json.dumps(request_body), method="patch"
-    )
+    response = client.make_rest_call(endpoint, data=json.dumps(request_body), method="patch")
 
     soar.set_message(DEFENDER_INCIDENT_UPDATED_SUCCESSFULLY)
     return [UpdateIncidentOutput(**fix_up_odata_fields(response))]

@@ -57,12 +57,8 @@ logger = getLogger()
 
 
 class Asset(BaseAsset):
-    tenant_id: str = AssetField(
-        description="Tenant ID", category=FieldCategory.CONNECTIVITY
-    )
-    client_id: str = AssetField(
-        description="Client ID", category=FieldCategory.CONNECTIVITY
-    )
+    tenant_id: str = AssetField(description="Tenant ID", category=FieldCategory.CONNECTIVITY)
+    client_id: str = AssetField(description="Client ID", category=FieldCategory.CONNECTIVITY)
     client_secret: str | None = AssetField(
         description="Client Secret", sensitive=True, category=FieldCategory.CONNECTIVITY
     )
@@ -103,17 +99,11 @@ class Asset(BaseAsset):
     def validate_auth(self) -> None:
         """Enforce the same auth-mode constraints as the original connector."""
         if self.client_secret is None:
-            if (
-                self.certificate_thumbprint is None
-                or self.certificate_private_key is None
-            ):
+            if self.certificate_thumbprint is None or self.certificate_private_key is None:
                 raise ValueError(DEFENDER_CBA_FIELDS_ERROR)
             if not self.non_interactive:
                 raise ValueError(DEFENDER_CBA_INTERACTIVE_ERROR)
-        elif (
-            self.certificate_thumbprint is not None
-            or self.certificate_private_key is not None
-        ):
+        elif self.certificate_thumbprint is not None or self.certificate_private_key is not None:
             raise ValueError(DEFENDER_FIELD_CONFLICT_ERROR)
 
 
@@ -160,9 +150,7 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
     if not asset.non_interactive:
         flow = _authorization_flow(asset, soar)
         auth_url = flow.get_authorization_url()
-        logger.progress(
-            f"Please authorize user in a separate tab using URL: {auth_url}"
-        )
+        logger.progress(f"Please authorize user in a separate tab using URL: {auth_url}")
         flow.wait_for_authorization(
             on_progress=lambda i: logger.info(f"Waiting for authorization... ({i})")
         )
@@ -188,9 +176,7 @@ def oauth_callback(request: WebhookRequest[Asset]) -> WebhookResponse:
 
     code = query_params.get("code")
     if not code:
-        return WebhookResponse.text_response(
-            content="Missing authorization code", status_code=400
-        )
+        return WebhookResponse.text_response(content="Missing authorization code", status_code=400)
 
     asset = request.asset
     state = query_params.get("state", "")
@@ -206,11 +192,7 @@ def oauth_callback(request: WebhookRequest[Asset]) -> WebhookResponse:
     )
 
     pending = flow.client.get_pending_session()
-    if (
-        pending is None
-        or not pending.state
-        or not hmac.compare_digest(pending.state, state)
-    ):
+    if pending is None or not pending.state or not hmac.compare_digest(pending.state, state):
         return WebhookResponse.text_response(
             content="Invalid or expired authorization state", status_code=400
         )
@@ -231,9 +213,9 @@ def _check_date_format(date: str) -> None:
             f"Invalid date string received. Error occurred while checking date format. Error: {e}"
         ) from e
 
-    epoch = datetime.strptime(
-        "1970-01-01T00:00:00Z", DEFENDER_APP_DT_STR_FORMAT
-    ).replace(tzinfo=UTC)
+    epoch = datetime.strptime("1970-01-01T00:00:00Z", DEFENDER_APP_DT_STR_FORMAT).replace(
+        tzinfo=UTC
+    )
     if parsed < epoch:
         raise ValueError(LOG_UTC_SINCE_TIME_ERROR)
     if parsed >= datetime.now(UTC):
@@ -241,9 +223,7 @@ def _check_date_format(date: str) -> None:
 
 
 @app.on_poll()
-def on_poll(
-    params: OnPollParams, soar: SOARClient, asset: Asset
-) -> Iterator[Container | Artifact]:
+def on_poll(params: OnPollParams, soar: SOARClient, asset: Asset) -> Iterator[Container | Artifact]:
     client = get_client(asset)
     is_poll_now = params.is_manual_poll()
 
@@ -262,8 +242,7 @@ def on_poll(
         max_incidents = params.container_count
     else:
         max_incidents = validate_integer(
-            asset.max_incidents_per_poll
-            or DEFENDER_INCIDENT_DEFAULT_LIMIT_FOR_SCHEDULE_POLLING,
+            asset.max_incidents_per_poll or DEFENDER_INCIDENT_DEFAULT_LIMIT_FOR_SCHEDULE_POLLING,
             "max_incidents",
         )
         migrate_legacy_ingest_state(asset)
@@ -311,9 +290,7 @@ def on_poll(
         ]
         # Still inside the same tie group as last poll: accumulate, don't forget
         # ids seen in an earlier poll at this exact boundary.
-        tied_ids = (
-            last_ids + new_tied_ids if last == last_modified_time else new_tied_ids
-        )
+        tied_ids = last_ids + new_tied_ids if last == last_modified_time else new_tied_ids
         new_checkpoint = (last, tied_ids)
 
     for incident in incident_list:

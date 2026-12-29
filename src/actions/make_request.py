@@ -50,9 +50,7 @@ class DefenderMakeRequestOutput(ActionOutput):
 
 
 @app.make_request()
-def http_action(
-    params: DefenderMakeRequestParams, asset: Asset
-) -> DefenderMakeRequestOutput:
+def http_action(params: DefenderMakeRequestParams, asset: Asset) -> DefenderMakeRequestOutput:
     if params.endpoint.startswith(("http://", "https://")):
         raise ActionFailure(
             f"Invalid endpoint: {params.endpoint}. Do not include the base URL — "
@@ -61,9 +59,7 @@ def http_action(
 
     client = get_client(asset)
 
-    endpoint = (
-        params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
-    )
+    endpoint = params.endpoint if params.endpoint.startswith("/") else f"/{params.endpoint}"
     url = f"{DEFENDER_MSGRAPH_API_BASE_URL}{endpoint}"
 
     headers: dict = {

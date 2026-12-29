@@ -59,14 +59,10 @@ class GetAlertOutput(PermissiveActionOutput):
     read_only=True,
     view_handler=render_display_alerts,
 )
-def get_alert(
-    params: GetAlertParams, soar: SOARClient, asset: Asset
-) -> list[GetAlertOutput]:
+def get_alert(params: GetAlertParams, soar: SOARClient, asset: Asset) -> list[GetAlertOutput]:
     client = get_client(asset)
 
-    endpoint = DEFENDER_ALERTS_ID_ENDPOINT.format(
-        input=encode_graph_path_segment(params.alert_id)
-    )
+    endpoint = DEFENDER_ALERTS_ID_ENDPOINT.format(input=encode_graph_path_segment(params.alert_id))
     response = client.make_rest_call(endpoint)
 
     soar.set_message(DEFENDER_SUCCESSFULLY_RETRIEVED_ALERT)

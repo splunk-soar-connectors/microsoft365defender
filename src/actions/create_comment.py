@@ -54,9 +54,7 @@ class CreateCommentOutput(PermissiveActionOutput):
 
 @app.action(
     description="Create a comment for an alert",
-    verbose=(
-        "The response contains all comments on the alert, including the new comment."
-    ),
+    verbose=("The response contains all comments on the alert, including the new comment."),
     action_type="generic",
     read_only=False,
     render_as="table",
@@ -85,9 +83,7 @@ def create_comment(
     )
 
     comments = response.get("value") if isinstance(response, dict) else None
-    if not isinstance(comments, list) or not all(
-        isinstance(comment, dict) for comment in comments
-    ):
+    if not isinstance(comments, list) or not all(isinstance(comment, dict) for comment in comments):
         raise ActionFailure(DEFENDER_UNEXPECTED_RESPONSE_ERROR)
 
     soar.set_message(DEFENDER_COMMENT_ADDED_SUCCESSFULLY)

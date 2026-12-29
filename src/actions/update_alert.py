@@ -103,14 +103,10 @@ def update_alert(
 ) -> list[UpdateAlertOutput]:
     client = get_client(asset)
 
-    if not any(
-        (params.status, params.assign_to, params.classification, params.determination)
-    ):
+    if not any((params.status, params.assign_to, params.classification, params.determination)):
         raise ActionFailure(DEFENDER_NO_PARAMETER_PROVIDED)
 
-    endpoint = DEFENDER_ALERTS_ID_ENDPOINT.format(
-        input=encode_graph_path_segment(params.alert_id)
-    )
+    endpoint = DEFENDER_ALERTS_ID_ENDPOINT.format(input=encode_graph_path_segment(params.alert_id))
     current = client.make_rest_call(endpoint)
 
     request_body = {}
@@ -120,9 +116,7 @@ def update_alert(
         if params.status:
             if params.status not in DEFENDER_UPDATE_ALERT_STATUS_DICT:
                 raise ActionFailure(DEFENDER_INVALID_STATUS)
-            request_body[DEFENDER_JSON_STATUS] = DEFENDER_UPDATE_ALERT_STATUS_DICT[
-                params.status
-            ]
+            request_body[DEFENDER_JSON_STATUS] = DEFENDER_UPDATE_ALERT_STATUS_DICT[params.status]
         else:
             request_body[DEFENDER_JSON_STATUS] = status
 
@@ -135,9 +129,9 @@ def update_alert(
         if params.classification:
             if params.classification not in DEFENDER_UPDATE_ALERT_CLASSIFICATION_DICT:
                 raise ActionFailure(DEFENDER_INVALID_CLASSIFICATION)
-            request_body[DEFENDER_JSON_CLASSIFICATION] = (
-                DEFENDER_UPDATE_ALERT_CLASSIFICATION_DICT[params.classification]
-            )
+            request_body[DEFENDER_JSON_CLASSIFICATION] = DEFENDER_UPDATE_ALERT_CLASSIFICATION_DICT[
+                params.classification
+            ]
         else:
             request_body[DEFENDER_JSON_CLASSIFICATION] = classification
 
@@ -146,15 +140,13 @@ def update_alert(
         if params.determination:
             if params.determination not in DEFENDER_UPDATE_ALERT_DETERMINATION_DICT:
                 raise ActionFailure(DEFENDER_INVALID_DETERMINATION)
-            request_body[DEFENDER_JSON_DETERMINATION] = (
-                DEFENDER_UPDATE_ALERT_DETERMINATION_DICT[params.determination]
-            )
+            request_body[DEFENDER_JSON_DETERMINATION] = DEFENDER_UPDATE_ALERT_DETERMINATION_DICT[
+                params.determination
+            ]
         else:
             request_body[DEFENDER_JSON_DETERMINATION] = determination
 
-    response = client.make_rest_call(
-        endpoint, data=json.dumps(request_body), method="patch"
-    )
+    response = client.make_rest_call(endpoint, data=json.dumps(request_body), method="patch")
 
     soar.set_message(DEFENDER_ALERT_UPDATED_SUCCESSFULLY)
     return [UpdateAlertOutput(**fix_up_odata_fields(response))]

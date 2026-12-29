@@ -80,11 +80,7 @@ class ListIncidentsSummary(ActionOutput):
 @app.view_handler(template="microsoft365defender_list_incidents.html")
 def render_display_incidents(outputs: list[ListIncidentsOutput]) -> dict:
     data = [o.model_dump() for o in outputs]
-    return {
-        "results": [
-            {"data": data, "param": {}, "summary": {"total_incidents": len(data)}}
-        ]
-    }
+    return {"results": [{"data": data, "param": {}, "summary": {"total_incidents": len(data)}}]}
 
 
 @app.action(
@@ -106,10 +102,7 @@ def list_incidents(
         DEFENDER_LIST_INCIDENTS_ENDPOINT, limit, offset, params.filter, params.orderby
     )
 
-    outputs = [
-        ListIncidentsOutput(**fix_up_odata_fields(incident))
-        for incident in incident_list
-    ]
+    outputs = [ListIncidentsOutput(**fix_up_odata_fields(incident)) for incident in incident_list]
 
     soar.set_summary(ListIncidentsSummary(total_incidents=len(outputs)))
     return outputs
